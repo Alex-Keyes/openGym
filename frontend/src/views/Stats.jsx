@@ -47,6 +47,8 @@ import {
   hasEffort, hasEstimableEffort, displayScale, scaleName, toScale, avgRir, effortSummary, effortWeeks,
   effortHistogram, isHardSet, HARD_RIR, rirOf
 } from '../lib/effort.js'
+import { hypertrophySummary } from '../lib/hypertrophy.js'
+import HypertrophyBar from '../components/HypertrophyBar.jsx'
 import { anchorsByWorkout, resolveSetRir } from '../lib/recovery.js'
 import { Button, Segmented, SelectRow, Row, MenuButton } from '../components/ui.jsx'
 import { tappable } from '../lib/use-sheet-keyboard.js'
@@ -443,6 +445,11 @@ function EffortCard({ S }) {
   const sum = effortSummary(S, win, resolve)
   const weeks = effortWeeks(S, win, resolve)
   const hist = effortHistogram(S, win, resolve)
+  const hyp = useMemo(() => {
+    const cutoff = win ? Date.now() - win * 86400000 : 0
+    const list = (S.workouts || []).filter(w => !cutoff || workoutAt(w) > cutoff)
+    return hypertrophySummary(list, anchors, opts)
+  }, [S.workouts, win, anchors, opts])
   const estimated = sum.est > 0
   // The week's set count rides along in the tooltip, because the pair is the reading:
   // volume up with effort up is fatigue piling up, volume up with effort flat is adaptation.
@@ -480,6 +487,8 @@ function EffortCard({ S }) {
         <div className="chart"><LineChart points={pts} h={140} unit={hd} color="var(--gold-ink)" invert={kind === 'rir'}
           yHint={{ hi: t('Harder') }} tickPrefix={hd + ' '} /></div>
       </>}
+      <h4 className="sec">{t('Productive hypertrophy sets')}</h4>
+      <HypertrophyBar summary={hyp} kind={kind} />
       <h4 className="sec">{t('Where the sets land')}</h4>
       <StackBar parts={parts} ariaLabel={t('Where the sets land')}
         fmtValue={p => (p.n ? p.n + ' · ' + Math.round(p.share * 100) + '%' : '–')} />

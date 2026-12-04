@@ -5897,4 +5897,14 @@ export default {
   "Preview on": "Vista previa en",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un poco más corto",
+  "Low (5+ RIR)": "Low (5+ RIR)",
+  "Low (≤5 RPE)": "Low (≤5 RPE)",
+  "Partial (3–4 RIR)": "Partial (3–4 RIR)",
+  "Partial (6–7 RPE)": "Partial (6–7 RPE)",
+  "Peak (0–2 RIR)": "Peak (0–2 RIR)",
+  "Peak (8–10 RPE)": "Peak (8–10 RPE)",
+  "Productive hypertrophy sets": "Productive hypertrophy sets",
+  "Unrated": "Unrated",
+  "incl. estimated": "incl. estimated",
+  "productive of {0} sets": "productive of {0} sets",
 }
